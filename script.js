@@ -421,11 +421,22 @@
       });
     });
 
-    const ENDPOINT = "https://my-bot.hellthawstar.workers.dev";
+    const ENDPOINT = "send.php";
 
     const TEST_MODE = false;
     document.querySelectorAll("[data-form]").forEach((form) => {
       const status = form.querySelector(".form__status");
+      const mailField = form.querySelector(".field--email");
+      const mailInput = mailField && mailField.querySelector("input");
+      const syncMail = () => {
+        if (!mailField) return;
+        const on = !!form.querySelector('input[name="messenger"][value="Почта"]:checked');
+        mailField.hidden = !on;
+        mailInput.required = on;
+        if (!on) mailInput.classList.remove("invalid");
+      };
+      form.querySelectorAll('input[name="messenger"]').forEach((r) => r.addEventListener("change", syncMail));
+      syncMail();
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         status.className = "form__status";
@@ -435,7 +446,9 @@
           const bad =
             el.type === "checkbox"
               ? !el.checked
-              : el.dataset.phone !== undefined
+              : el.type === "email"
+                ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())
+                : el.dataset.phone !== undefined
                 ? el.value.replace(/\D/g, "").length < 10
                 : !el.value.trim();
           el.classList.toggle("invalid", bad);
@@ -451,6 +464,7 @@
         const btn = form.querySelector("button[type=submit]");
         btn.disabled = true;
         const data = Object.fromEntries(new FormData(form));
+        data._t = Date.now() - (window.__espadaT0 || Date.now());
         if (data.phone) data.phone = "+7 " + data.phone;
         try {
           if (TEST_MODE) {
@@ -642,11 +656,12 @@
 //проверка
 
 /* Согласие: cookie «espada_consent» хранит, с чем согласился посетитель.
-   cookies=1 — принял плашку cookie, policy=1 — отметил согласие с политикой в форме,
+   choice=all|necessary — выбор в плашке cookie, policy=1 — отметил согласие с политикой в форме,
    v — редакция политики, ts — когда (UTC). Живёт 365 дней. */
+window.__espadaT0 = Date.now();
 (function () {
   var KEY = "espada_consent";
-  var VER = "2026-11-11";
+  var VER = "2026-11-14";
   var parse = function () {
     var m = document.cookie.match(new RegExp("(?:^|; )" + KEY + "=([^;]*)"));
     var o = {};
@@ -659,9 +674,9 @@
       });
     return o;
   };
-  var set = function (field) {
+  var set = function (field, value) {
     var o = parse();
-    o[field] = "1";
+    o[field] = value || "1";
     o.v = VER;
     o.ts = new Date().toISOString();
     var val = Object.keys(o)
@@ -678,14 +693,36 @@
     try {
       localStorage.setItem(KEY, val);
     } catch (e) {}
+    if (field === "choice" && value === "all" && window.espadaConsent && window.espadaConsent.loadMetrika) window.espadaConsent.loadMetrika();
   };
   window.espadaConsent = { get: parse, set: set };
 
+  /* Яндекс Метрика: грузится только после «Принять все».
+     Номер счётчика — в <meta name="ym-id" content="12345678"> (пусто — Метрика не подключается). */
+  var loadMetrika = function () {
+    if (window.__ymLoaded) return;
+    var m = document.querySelector('meta[name="ym-id"]');
+    var id = m && parseInt(m.content, 10);
+    if (!id) return;
+    window.__ymLoaded = true;
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    window.ym(id, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+  };
+  window.espadaConsent.loadMetrika = loadMetrika;
+  if (parse().choice === "all") loadMetrika();
+
   var init = function () {
-    var done = parse().cookies === "1";
+    var c = parse();
+    var done = !!(c.choice || c.cookies === "1");
     if (!done) {
       try {
-        done = !!localStorage.getItem(KEY) && localStorage.getItem(KEY).indexOf("cookies=1") > -1;
+        var ls = localStorage.getItem(KEY) || "";
+        done = ls.indexOf("choice=") > -1 || ls.indexOf("cookies=1") > -1;
       } catch (e) {}
     }
     if (done || document.querySelector(".cookie")) return;
@@ -695,22 +732,26 @@
     el.setAttribute("aria-label", "Согласие на файлы cookie");
     el.innerHTML =
       '<h2 class="cookie__title">Мы используем файлы cookie</h2>' +
-      '<p class="cookie__text">Технические cookie нужны, чтобы сайт работал. Аналитические помогают нам понять, как им пользуются, и включаются только с Вашего согласия. Подробности в <a href="privacy.html">политике конфиденциальности</a>.</p>' +
+      '<p class="cookie__text">Технические cookie нужны, чтобы сайт работал. Аналитические помогают нам понять, как им пользуются, и включаются только с Вашего согласия. <br>Подробности в <a href="privacy.html">политике конфиденциальности</a>. Вопросы: <a href="mailto:espadacompany@yandex.ru">espadacompany@yandex.ru</a>.</p>' +
       '<div class="cookie__btns">' +
-      '<button type="button" class="cookie__btn cookie__btn--ok">Принимаю</button>' +
-      '<a class="cookie__btn cookie__btn--more" href="privacy.html">Подробнее</a>' +
+      '<button type="button" class="cookie__btn cookie__btn--ok">Принять все</button>' +
+      '<button type="button" class="cookie__btn cookie__btn--more">Только необходимые</button>' +
       "</div>";
     document.body.appendChild(el);
     setTimeout(function () {
       el.classList.add("is-in");
     }, 700);
-    el.querySelector(".cookie__btn--ok").addEventListener("click", function () {
-      set("cookies");
-      el.classList.remove("is-in");
-      setTimeout(function () {
-        el.remove();
-      }, 800);
-    });
+    var choose = function (v) {
+      return function () {
+        set("choice", v);
+        el.classList.remove("is-in");
+        setTimeout(function () {
+          el.remove();
+        }, 800);
+      };
+    };
+    el.querySelector(".cookie__btn--ok").addEventListener("click", choose("all"));
+    el.querySelector(".cookie__btn--more").addEventListener("click", choose("necessary"));
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

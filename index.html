@@ -1,43 +1,44 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114397687', 'ym');
+
+    ym(114397687, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114397687" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
     <meta charset="UTF-8" />
+    <meta name="ym-id" content="114307847" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Espada Company","url":"https://espadacompany.ru/","logo":"https://espadacompany.ru/img/logo-512.png","email":"espadacompany@yandex.ru","sameAs":["https://vk.ru/espada_comp"]}</script>
+    <meta property="og:image" content="https://espadacompany.ru/img/logo-og.png">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/img/favicon.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="canonical" href="https://espadacompany.ru/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Espada Company","alternateName":["Espada","Эспада Компани"],"url":"https://espadacompany.ru/"}</script>
     <title>Espada Company — маркетинг, лидогенерация, сайты</title>
     <meta
       name="description"
       content="Генерируем целевые лиды, соединяем бизнес с потенциальными клиентами и создаём основу для новых продаж."
     />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="img/favicon-192.png"
-    />
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-    <link
-      rel="preload"
-      href="fonts/manrope-cyrillic-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/manrope-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/cormorant-garamond-latin-500-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -115,6 +116,7 @@
           data-success="thanks.html"
           novalidate
         >
+<div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <h2>Получить консультацию</h2>
           <p class="form__lead">
             Свяжемся в выбранном мессенджере и подберём решение под Вашу задачу.
@@ -142,7 +144,7 @@
                 data-phone /></span
           ></label>
           <fieldset class="radios">
-            <legend>Удобный мессенджер *</legend>
+            <legend>Удобный способ связи *</legend>
             <label
               ><input
                 type="radio"
@@ -156,15 +158,23 @@
                 >ВКонтакте</span
               ></label
             >
+            <label
+              ><input type="radio" name="messenger" value="Почта" /><span
+                >Почта</span
+              ></label
+            >
           </fieldset>
-          <textarea
-            class="comment"
-            name="comment"
-            rows="3"
-            maxlength="500"
-            placeholder="Оставьте комментарий к заявке"
-            aria-label="Комментарий к заявке"
-          ></textarea>
+          <label class="field field--email" hidden
+            ><span>Электронная почта *</span
+            ><input
+              name="email"
+              type="email"
+              placeholder="name@example.ru"
+              maxlength="100"
+              autocomplete="email"
+              inputmode="email"
+          /></label>
+          <textarea class="comment" name="comment" rows="3" maxlength="500" placeholder="Оставьте комментарий к заявке" aria-label="Комментарий к заявке"></textarea>
 
           <button class="btn btn--blue btn--block" type="submit">
             Отправить заявку
@@ -639,6 +649,7 @@
           Свяжемся в выбранном мессенджере и подберём решение под Вашу задачу.
         </p>
         <form class="form" data-form data-success="thanks.html" novalidate>
+<div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="field"
             ><span>Имя *</span
             ><input
@@ -662,7 +673,7 @@
                 data-phone /></span
           ></label>
           <fieldset class="radios">
-            <legend>Удобный мессенджер *</legend>
+            <legend>Удобный способ связи *</legend>
             <label
               ><input
                 type="radio"
@@ -676,15 +687,23 @@
                 >ВКонтакте</span
               ></label
             >
+            <label
+              ><input type="radio" name="messenger" value="Почта" /><span
+                >Почта</span
+              ></label
+            >
           </fieldset>
-          <textarea
-            class="comment"
-            name="comment"
-            rows="3"
-            maxlength="500"
-            placeholder="Оставьте комментарий к заявке"
-            aria-label="Комментарий к заявке"
-          ></textarea>
+          <label class="field field--email" hidden
+            ><span>Электронная почта *</span
+            ><input
+              name="email"
+              type="email"
+              placeholder="name@example.ru"
+              maxlength="100"
+              autocomplete="email"
+              inputmode="email"
+          /></label>
+          <textarea class="comment" name="comment" rows="3" maxlength="500" placeholder="Оставьте комментарий к заявке" aria-label="Комментарий к заявке"></textarea>
 
           <button class="btn btn--blue btn--block" type="submit">
             Отправить заявку
@@ -992,6 +1011,7 @@
             data-success="thanks.html"
             novalidate
           >
+<div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="row">
               <label class="field"
                 ><span>Имя *</span
@@ -1017,7 +1037,7 @@
               ></label>
             </div>
             <fieldset class="radios">
-              <legend>Удобный мессенджер *</legend>
+              <legend>Удобный способ связи *</legend>
               <label
                 ><input
                   type="radio"
@@ -1031,15 +1051,23 @@
                   >ВКонтакте</span
                 ></label
               >
+            <label
+              ><input type="radio" name="messenger" value="Почта" /><span
+                >Почта</span
+              ></label
+            >
             </fieldset>
-            <textarea
-              class="comment"
-              name="comment"
-              rows="3"
-              maxlength="500"
-              placeholder="Оставьте комментарий к заявке"
-              aria-label="Комментарий к заявке"
-            ></textarea>
+          <label class="field field--email" hidden
+            ><span>Электронная почта *</span
+            ><input
+              name="email"
+              type="email"
+              placeholder="name@example.ru"
+              maxlength="100"
+              autocomplete="email"
+              inputmode="email"
+          /></label>
+          <textarea class="comment" name="comment" rows="3" maxlength="500" placeholder="Оставьте комментарий к заявке" aria-label="Комментарий к заявке"></textarea>
 
             <button class="btn btn--blue btn--block" type="submit">
               Отправить заявку
@@ -1071,7 +1099,7 @@
         </div>
         <div>
           <h4>РАЗДЕЛЫ</h4>
-          <a href="services.html">Услуги</a><a href="#">Кейсы</a
+          <a href="services.html">Услуги</a
           ><a href="contacts.html">Контакты</a>
         </div>
         <div>
@@ -1086,7 +1114,7 @@
         <div>
           <h4>РЕКВИЗИТЫ</h4>
           <span>ИП Андриянов Дмитрий Станиславович</span
-          ><span>ИНН: 231526186570</span
+          ><span>ИНН: 231526186570 ОГРНИП: 324237500111831</span
           ><a href="privacy.html">Политика конфиденциальности</a>
         </div>
       </div>

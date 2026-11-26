@@ -788,7 +788,7 @@ fieldset.radios {
   flex-direction: column;
   gap: 20px;
   min-height: 454.3px;
-  padding: 40.8px 36.8px;
+  padding: 40.8px 36.8px 37.5px;
   background: var(--ink-2);
   border: 0.8px solid #2a2c33;
   border-radius: 28px;
@@ -813,7 +813,7 @@ fieldset.radios {
 .card p {
   flex: 1;
   font-size: 15px;
-  line-height: 26px;
+  line-height: 25.7px;
   color: var(--soft);
 }
 
@@ -3521,7 +3521,58 @@ html:has(.pg--thanks) {
 }
 
 
-/* ===== Cookie-плашка (Figma: «Espada Company — согласие на файлы cookie») ===== */
+
+
+/* Политика: нумерованные пункты плотнее, подзаголовки пунктов жирные */
+.doc p.cl:not(.doc__lead) {
+  margin-top: -8px;
+}
+
+.doc strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.doc li {
+  margin-top: 0;
+}
+
+/* Политика по Figma: метки-заглушки, «точечные» списки, плотные подписи */
+.doc .ph {
+  color: #8b2cf5;
+}
+
+.doc__lead {
+  margin: 0;
+}
+
+.doc ul.doc__dots {
+  list-style: none;
+  padding-left: 0;
+  margin-top: -8px;
+}
+
+.doc ul.doc__dots li {
+  position: relative;
+  padding-left: 29px;
+}
+
+.doc ul.doc__dots li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+}
+
+.doc__consent > .doc__lead {
+  margin-top: -2px;
+}
+
+.doc .doc__h2 {
+  max-width: 560px;
+}
+
+/* ===== Cookie-плашка. Макет Figma: 890×453 (отступы 80/100, заголовок 40, текст 24/31, кнопки 75).
+   Весь размер задаёт ОДНА переменная --ck (1 = как в Figma, 0.7 = компактнее). ===== */
 .cookie {
   --ck: 1;
   position: fixed;
@@ -3529,7 +3580,7 @@ html:has(.pg--thanks) {
   bottom: 24px;
   z-index: 9000;
   box-sizing: border-box;
-  width: calc(1239px * var(--ck));
+  width: calc(890px * var(--ck));
   max-width: calc(100% - 24px);
   max-height: calc(100dvh - 48px);
   overflow: auto;
@@ -3537,7 +3588,7 @@ html:has(.pg--thanks) {
   flex-direction: column;
   align-items: flex-start;
   gap: calc(10px * var(--ck));
-  padding: calc(50px * var(--ck)) calc(50px * var(--ck)) calc(50px * var(--ck)) calc(112px * var(--ck));
+  padding: calc(80px * var(--ck)) calc(100px * var(--ck));
   background: #fff;
   border-radius: calc(100px * var(--ck));
   box-shadow: 0 24px 80px rgba(11, 11, 13, 0.18), 0 0 0 0.8px #e2e4e9;
@@ -3556,33 +3607,29 @@ html:has(.pg--thanks) {
   opacity: 1;
 }
 
-.cookie[hidden] {
-  display: none;
-}
-
 .cookie__title {
   align-self: stretch;
-  margin: calc(50px * var(--ck)) 0 0;
+  margin: 0;
   font-family: "Manrope", sans-serif;
   font-weight: 500;
-  font-size: calc(64px * var(--ck));
-  line-height: calc(96px * var(--ck));
+  font-size: calc(40px * var(--ck));
+  line-height: calc(54px * var(--ck));
   color: #2a2c33;
 }
 
 .cookie__text {
   align-self: stretch;
   margin: 0;
-  padding: calc(30px * var(--ck)) 0;
+  padding: 0 0 calc(20px * var(--ck));
   font-family: "Manrope", sans-serif;
   font-weight: 400;
-  font-size: calc(36px * var(--ck));
-  line-height: calc(53px * var(--ck));
+  font-size: calc(24px * var(--ck));
+  line-height: calc(31px * var(--ck));
   color: #52565e;
 }
 
 .cookie__text a {
-  color: inherit;
+  color: #5a7fff;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -3638,36 +3685,25 @@ html:has(.pg--thanks) {
   transform: scale(0.98);
 }
 
-@media (max-width: 1300px) {
+/* Планшеты: уменьшаем, чтобы плашка не занимала весь экран */
+@media (max-width: 920px) {
   .cookie {
-    --ck: 0.82;
+    --ck: 0.8;
   }
 }
 
-@media (max-width: 1100px) {
-  .cookie {
-    --ck: 0.66;
-  }
-}
-
-@media (max-width: 900px) {
-  .cookie {
-    --ck: 0.52;
-  }
-}
-
+/* Телефон: отдельная компактная вёрстка */
 @media (max-width: 767px) {
   .cookie {
     --ck: 1;
-    bottom: 12px;
     width: calc(100% - 24px);
+    bottom: 12px;
     gap: 4px;
     padding: 28px 22px 22px;
     border-radius: 28px;
   }
 
   .cookie__title {
-    margin: 0;
     font-size: 26px;
     line-height: 32px;
   }
@@ -3698,4 +3734,141 @@ html:has(.pg--thanks) {
     transition: opacity 0.2s ease;
     transform: translate(-50%, 0);
   }
+}
+
+/* Отступы главной по Figma (карточка 834, форма 460×713, верх формы 72.2, текст 96) */
+@media (min-width: 1101px) {
+  .hero {
+    padding: 72.2px 56px 48.8px;
+    align-items: flex-start;
+  }
+
+  .hero__text {
+    margin-top: 23.8px;
+  }
+
+  .hero__form {
+    padding: 31px 25px 31.1px;
+  }
+
+  .hero__actions {
+    margin-bottom: 48.2px;
+  }
+
+  .hero__form h2 {
+    line-height: 40px;
+  }
+
+  .hero__form .field {
+    gap: 7.6px;
+  }
+}
+
+/* блок заявки — отступы по макету Figma (2:302, 603px) */
+@media (min-width: 1101px) {
+  .request {
+    padding: 54.5px 0 59.7px;
+  }
+  .request__in {
+    grid-template-columns: minmax(0, 526fr) minmax(0, 626fr);
+    gap: 88px;
+    width: min(1240px, 100% - 40px);
+    margin-left: calc((100% - min(1200px, 100% - 80px)) / 2);
+    margin-right: 0;
+  }
+  .request__in > div:first-child {
+    margin-top: 107.1px;
+  }
+  .form--card fieldset.radios {
+    gap: 0 20.8px;
+  }
+}
+
+/* футер — высота 278px по макету Figma (5:385) */
+@media (min-width: 1101px) {
+  .footer:not(.footer--mini):not(.footer--svc) {
+    padding-bottom: 66.6px;
+  }
+}
+
+/* «Этапы работы» — размеры по макету Figma (2:245, 493px) */
+@media (min-width: 1101px) {
+  .steps-wrap {
+    padding-bottom: 53.6px;
+  }
+  .steps {
+    width: 1176px;
+    gap: 15px;
+    margin-top: 55px;
+  }
+  .steps li {
+    min-height: 197px;
+  }
+}
+
+/* FAQ и «Ниши» — высоты секций по макету Figma (976 / 870, зазор 10) */
+@media (min-width: 1101px) {
+  .faq-sec {
+    padding-bottom: 88px;
+  }
+  .niches-band {
+    margin-top: 10px;
+    padding-bottom: 114.2px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .niches-band {
+    padding-top: 96.8px;
+    padding-bottom: 107px;
+  }
+  .niches__head {
+    margin-bottom: 19.5px;
+  }
+  .niche-cta {
+    margin-top: 13px;
+  }
+}
+
+/* ловушка для ботов: поле скрыто от людей */
+.hp {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Cookie-плашка: компактная, в правом нижнем углу (масштаб 0.6 от макета) */
+.cookie {
+  --ck: 0.55;
+  left: 24px;
+  right: auto;
+  bottom: 24px;
+  transform: translateY(calc(100% + 40px));
+}
+.cookie.is-in {
+  transform: translateY(0);
+}
+@media (max-width: 767px) {
+  .cookie {
+    --ck: 1;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    transform: translateY(calc(100% + 24px));
+  }
+  .cookie.is-in {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie {
+    transform: none;
+  }
+}
+
+.field[hidden] {
+  display: none !important;
 }
