@@ -13,7 +13,10 @@
   font-weight: 200 800;
   font-display: swap;
   src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Cormorant Garamond";
@@ -3397,8 +3400,6 @@ html:has(.pg--thanks) {
   }
 }
 
-
-/* поле комментария к заявке (по макету) */
 .comment {
   display: block;
   width: 100%;
@@ -3434,7 +3435,6 @@ html:has(.pg--thanks) {
   }
 }
 
-/* частые вопросы: мобильная версия по макету */
 @media (max-width: 767px) {
   .faq-sec {
     width: 100%;
@@ -3450,10 +3450,26 @@ html:has(.pg--thanks) {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 360px 380px at -40px 17%, rgba(77, 120, 255, 0.42), transparent 70%),
-      radial-gradient(ellipse 320px 340px at 108% 47%, rgba(77, 120, 255, 0.4), transparent 70%),
-      radial-gradient(ellipse 340px 380px at -30px 88%, rgba(77, 120, 255, 0.36), transparent 70%),
-      radial-gradient(ellipse 320px 300px at 108% 98%, rgba(77, 120, 255, 0.28), transparent 70%);
+      radial-gradient(
+        ellipse 360px 380px at -40px 17%,
+        rgba(77, 120, 255, 0.42),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 320px 340px at 108% 47%,
+        rgba(77, 120, 255, 0.4),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 340px 380px at -30px 88%,
+        rgba(77, 120, 255, 0.36),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 320px 300px at 108% 98%,
+        rgba(77, 120, 255, 0.28),
+        transparent 70%
+      );
   }
 
   .faq .glow {
@@ -3520,10 +3536,6 @@ html:has(.pg--thanks) {
   }
 }
 
-
-
-
-/* Политика: нумерованные пункты плотнее, подзаголовки пунктов жирные */
 .doc p.cl:not(.doc__lead) {
   margin-top: -8px;
 }
@@ -3537,7 +3549,6 @@ html:has(.pg--thanks) {
   margin-top: 0;
 }
 
-/* Политика по Figma: метки-заглушки, «точечные» списки, плотные подписи */
 .doc .ph {
   color: #8b2cf5;
 }
@@ -3571,8 +3582,6 @@ html:has(.pg--thanks) {
   max-width: 560px;
 }
 
-/* ===== Cookie-плашка. Макет Figma: 890×453 (отступы 80/100, заголовок 40, текст 24/31, кнопки 75).
-   Весь размер задаёт ОДНА переменная --ck (1 = как в Figma, 0.7 = компактнее). ===== */
 .cookie {
   --ck: 1;
   position: fixed;
@@ -3591,10 +3600,14 @@ html:has(.pg--thanks) {
   padding: calc(80px * var(--ck)) calc(100px * var(--ck));
   background: #fff;
   border-radius: calc(100px * var(--ck));
-  box-shadow: 0 24px 80px rgba(11, 11, 13, 0.18), 0 0 0 0.8px #e2e4e9;
+  box-shadow:
+    0 24px 80px rgba(11, 11, 13, 0.18),
+    0 0 0 0.8px #e2e4e9;
   transform: translate(-50%, calc(100% + 40px));
   opacity: 0;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease;
   scrollbar-width: none;
 }
 
@@ -3655,7 +3668,10 @@ html:has(.pg--thanks) {
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .cookie__btn--ok {
@@ -3685,14 +3701,12 @@ html:has(.pg--thanks) {
   transform: scale(0.98);
 }
 
-/* Планшеты: уменьшаем, чтобы плашка не занимала весь экран */
 @media (max-width: 920px) {
   .cookie {
     --ck: 0.8;
   }
 }
 
-/* Телефон: отдельная компактная вёрстка */
 @media (max-width: 767px) {
   .cookie {
     --ck: 1;
@@ -3736,7 +3750,6 @@ html:has(.pg--thanks) {
   }
 }
 
-/* Отступы главной по Figma (карточка 834, форма 460×713, верх формы 72.2, текст 96) */
 @media (min-width: 1101px) {
   .hero {
     padding: 72.2px 56px 48.8px;
@@ -3764,7 +3777,6 @@ html:has(.pg--thanks) {
   }
 }
 
-/* блок заявки — отступы по макету Figma (2:302, 603px) */
 @media (min-width: 1101px) {
   .request {
     padding: 54.5px 0 59.7px;
@@ -3784,14 +3796,12 @@ html:has(.pg--thanks) {
   }
 }
 
-/* футер — высота 278px по макету Figma (5:385) */
 @media (min-width: 1101px) {
   .footer:not(.footer--mini):not(.footer--svc) {
     padding-bottom: 66.6px;
   }
 }
 
-/* «Этапы работы» — размеры по макету Figma (2:245, 493px) */
 @media (min-width: 1101px) {
   .steps-wrap {
     padding-bottom: 53.6px;
@@ -3806,7 +3816,6 @@ html:has(.pg--thanks) {
   }
 }
 
-/* FAQ и «Ниши» — высоты секций по макету Figma (976 / 870, зазор 10) */
 @media (min-width: 1101px) {
   .faq-sec {
     padding-bottom: 88px;
@@ -3830,7 +3839,6 @@ html:has(.pg--thanks) {
   }
 }
 
-/* ловушка для ботов: поле скрыто от людей */
 .hp {
   position: absolute !important;
   left: -9999px;
@@ -3839,7 +3847,6 @@ html:has(.pg--thanks) {
   overflow: hidden;
 }
 
-/* Cookie-плашка: компактная, в правом нижнем углу (масштаб 0.6 от макета) */
 .cookie {
   --ck: 0.55;
   left: 24px;

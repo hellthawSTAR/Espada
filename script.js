@@ -231,7 +231,8 @@
         if (!a || a.getAttribute("href") === "#") return;
         let target = document.querySelector(a.getAttribute("href"));
         if (!target) return;
-        if (!target.offsetHeight) target = document.querySelector(".quick") || target;
+        if (!target.offsetHeight)
+          target = document.querySelector(".quick") || target;
         e.preventDefault();
         lenis.scrollTo(target, { offset: -100, duration: 1.6 });
       });
@@ -430,12 +431,16 @@
       const mailInput = mailField && mailField.querySelector("input");
       const syncMail = () => {
         if (!mailField) return;
-        const on = !!form.querySelector('input[name="messenger"][value="Почта"]:checked');
+        const on = !!form.querySelector(
+          'input[name="messenger"][value="Почта"]:checked',
+        );
         mailField.hidden = !on;
         mailInput.required = on;
         if (!on) mailInput.classList.remove("invalid");
       };
-      form.querySelectorAll('input[name="messenger"]').forEach((r) => r.addEventListener("change", syncMail));
+      form
+        .querySelectorAll('input[name="messenger"]')
+        .forEach((r) => r.addEventListener("change", syncMail));
       syncMail();
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -449,8 +454,8 @@
               : el.type === "email"
                 ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())
                 : el.dataset.phone !== undefined
-                ? el.value.replace(/\D/g, "").length < 10
-                : !el.value.trim();
+                  ? el.value.replace(/\D/g, "").length < 10
+                  : !el.value.trim();
           el.classList.toggle("invalid", bad);
           if (bad) ok = false;
         });
@@ -686,14 +691,22 @@ window.__espadaT0 = Date.now();
       .join("&");
     try {
       document.cookie =
-        KEY + "=" + encodeURIComponent(val) +
+        KEY +
+        "=" +
+        encodeURIComponent(val) +
         "; max-age=31536000; path=/; SameSite=Lax" +
         (location.protocol === "https:" ? "; Secure" : "");
     } catch (e) {}
     try {
       localStorage.setItem(KEY, val);
     } catch (e) {}
-    if (field === "choice" && value === "all" && window.espadaConsent && window.espadaConsent.loadMetrika) window.espadaConsent.loadMetrika();
+    if (
+      field === "choice" &&
+      value === "all" &&
+      window.espadaConsent &&
+      window.espadaConsent.loadMetrika
+    )
+      window.espadaConsent.loadMetrika();
   };
   window.espadaConsent = { get: parse, set: set };
 
@@ -706,12 +719,24 @@ window.__espadaT0 = Date.now();
     if (!id) return;
     window.__ymLoaded = true;
     (function (m, e, t, r, i, k, a) {
-      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i] =
+        m[i] ||
+        function () {
+          (m[i].a = m[i].a || []).push(arguments);
+        };
       m[i].l = 1 * new Date();
-      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
-      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
     })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-    window.ym(id, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+    window.ym(id, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: false,
+    });
   };
   window.espadaConsent.loadMetrika = loadMetrika;
   if (parse().choice === "all") loadMetrika();
@@ -750,8 +775,14 @@ window.__espadaT0 = Date.now();
         }, 800);
       };
     };
-    el.querySelector(".cookie__btn--ok").addEventListener("click", choose("all"));
-    el.querySelector(".cookie__btn--more").addEventListener("click", choose("necessary"));
+    el.querySelector(".cookie__btn--ok").addEventListener(
+      "click",
+      choose("all"),
+    );
+    el.querySelector(".cookie__btn--more").addEventListener(
+      "click",
+      choose("necessary"),
+    );
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
@@ -760,7 +791,6 @@ window.__espadaT0 = Date.now();
   }
 })();
 
-/* Переход по index.html#request: на телефоне блок #request скрыт, ведём к форме .quick */
 (function () {
   if (location.hash !== "#request") return;
   window.addEventListener("load", function () {

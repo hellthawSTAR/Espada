@@ -1,6 +1,5 @@
 <?php
-// Приём заявок: сохраняет заявку на сервере хостинга (РФ) и уведомляет рабочий чат в Telegram.
-// Токен бота и chat_id лежат в config.php (в git не коммитить).
+
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -27,7 +26,7 @@ $clean = static function ($v, int $max): string {
     return mb_substr($v, 0, $max);
 };
 
-// антиспам: заполненная ловушка или отправка быстрее 2 секунд — молча «успех», без пересылки
+
 if (($in['website'] ?? '') !== '' || (isset($in['_t']) && is_numeric($in['_t']) && $in['_t'] < 2000)) {
     out(200, ['ok' => true]);
 }
@@ -54,7 +53,7 @@ if (!is_file($dir . '/.htaccess')) {
     @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n");
 }
 
-// Простой лимит: не более 5 заявок за 10 минут с одного адреса (адрес не хранится, только хеш)
+
 $key = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . ($cfg['salt'] ?? 'espada'));
 $rl = $dir . '/rl_' . substr($key, 0, 24);
 $now = time();
@@ -63,7 +62,6 @@ if (count($hits) >= 5) out(429, ['ok' => false, 'error' => 'rate']);
 $hits[] = $now;
 @file_put_contents($rl, implode("\n", $hits), LOCK_EX);
 
-// Срок хранения заявок: не более 180 дней (п. 4.3 Политики). Чистим старые записи при каждой десятой заявке
 $file = $dir . '/leads.jsonl';
 if (is_file($file) && random_int(1, 10) === 1) {
     $limit = $now - 180 * 86400;
@@ -76,7 +74,7 @@ if (is_file($file) && random_int(1, 10) === 1) {
     foreach (glob($dir . '/rl_*') ?: [] as $f) if (filemtime($f) < $now - 86400) @unlink($f);
 }
 
-// 1) Первичная запись в РФ (сервер хостинга) вместе с фактом согласия
+
 $lead = [
     'ts' => gmdate('c'),
     'name' => $name,
@@ -90,7 +88,7 @@ $lead = [
 $saved = @file_put_contents($dir . '/leads.jsonl', json_encode($lead, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 if ($saved === false) out(500, ['ok' => false, 'error' => 'storage']);
 
-// 2) Уведомление в рабочий чат Telegram
+
 $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $text = "🔔 <b>Новая заявка</b>\n\n"
     . "Имя: " . $h($name) . "\n"
@@ -110,7 +108,7 @@ if (!empty($cfg['bot_token']) && !empty($cfg['chat_id']) && function_exists('cur
     curl_close($ch);
 }
 
-// 3) Уведомление на почту (если указана в config.php)
+
 if (!empty($cfg['mail_to'])) {
     $host = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
     $body = "Имя: $name\nТелефон: $phone\nСвязь: $messenger\nПочта: $email\nКомментарий: $comment\n";
@@ -118,5 +116,5 @@ if (!empty($cfg['mail_to'])) {
         "From: noreply@$host\r\nContent-Type: text/plain; charset=UTF-8");
 }
 
-// Заявка уже сохранена, поэтому клиенту отвечаем успехом, даже если Telegram временно недоступен
+
 out(200, ['ok' => true]);
